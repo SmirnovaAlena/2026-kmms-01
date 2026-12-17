@@ -4,23 +4,28 @@
 #include <iomanip>
 #include <iostream>
 #include <string>
-#include <vector>
 
 #include "sort.hpp"
 
-double measure(void (*sort)(int*, const int), const std::vector<int>& source) {
-    std::vector<int> data = source;
+double measure(void (*sort)(int*, const int), int* source, int size) {
+    int* data = new int[size];
+    for (int i = 0; i < size; i++) {
+        data[i] = source[i];
+    }
 
     auto start = std::chrono::high_resolution_clock::now();
-    sort(data.data(), (int)data.size());
+    sort(data, size);
     auto end = std::chrono::high_resolution_clock::now();
 
-    for (int i = 1; i < (int)data.size(); i++) {
+    for (int i = 1; i < size; i++) {
         if (data[i - 1] > data[i]) {
             std::cout << "Ошибка: массив не отсортирован" << std::endl;
+            delete[] data;
             std::exit(1);
         }
     }
+
+    delete[] data;
 
     std::chrono::duration<double, std::milli> time = end - start;
     return time.count();
@@ -28,11 +33,11 @@ double measure(void (*sort)(int*, const int), const std::vector<int>& source) {
 
 int main() {
     const int sizes[] = {10000, 100000};
-    std::vector<int> arrays[2];
+    int* arrays[2];
 
     std::srand(42);
     for (int k = 0; k < 2; k++) {
-        arrays[k].resize(sizes[k]);
+        arrays[k] = new int[sizes[k]];
         for (int i = 0; i < sizes[k]; i++) {
             arrays[k][i] = std::rand() % 2000001 - 1000000;
         }
@@ -56,6 +61,12 @@ int main() {
         "Вставками классическая",
         "Вставками с бинарным поиском",
         "Шелла",
+        "Быстрая с медианой трёх",
+        "Слиянием",
+        "Пирамидальная",
+        "Introsort",
+        "MSD",
+        "LSD",
     };
 
     void (*sorts[])(int*, const int) = {
@@ -70,11 +81,17 @@ int main() {
         biv::insertion_sort_classic,
         biv::insertion_sort_binary,
         biv::shell_sort,
+        biv::quick_sort,
+        biv::merge_sort,
+        biv::heap_sort,
+        biv::introsort,
+        biv::msd_sort,
+        biv::lsd_sort,
     };
 
-    for (int i = 0; i < 11; i++) {
-        double time1 = measure(sorts[i], arrays[0]);
-        double time2 = measure(sorts[i], arrays[1]);
+    for (int i = 0; i < 17; i++) {
+        double time1 = measure(sorts[i], arrays[0], sizes[0]);
+        double time2 = measure(sorts[i], arrays[1], sizes[1]);
 
         report << "| " << names[i] << " | "
                << std::fixed << std::setprecision(2) << time1 << " | " << time2 << " |" << std::endl;
@@ -82,5 +99,8 @@ int main() {
     }
 
     report.close();
+    for (int k = 0; k < 2; k++) {
+        delete[] arrays[k];
+    }
     return 0;
 }

@@ -140,3 +140,81 @@ target_link_libraries(test_shell_sort
 )
 
 add_test(test_shell_sort test_shell_sort)
+
+set(SOURCES 
+	test_quick_sort.cpp
+)
+
+add_executable(test_quick_sort ${SOURCES})
+
+target_link_libraries(test_quick_sort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_quick_sort test_quick_sort)
+
+set(SOURCES 
+	test_merge_sort.cpp
+)
+
+add_executable(test_merge_sort ${SOURCES})
+
+target_link_libraries(test_merge_sort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_merge_sort test_merge_sort)
+
+set(SOURCES 
+	test_heap_sort.cpp
+)
+
+add_executable(test_heap_sort ${SOURCES})
+
+target_link_libraries(test_heap_sort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_heap_sort test_heap_sort)
+
+set(SOURCES 
+	test_introsort.cpp
+)
+
+add_executable(test_introsort ${SOURCES})
+
+target_link_libraries(test_introsort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_introsort test_introsort)
+
+set(SOURCES 
+	test_msd_sort.cpp
+)
+
+add_executable(test_msd_sort ${SOURCES})
+
+target_link_libraries(test_msd_sort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_msd_sort test_msd_sort)
+
+set(SOURCES 
+	test_lsd_sort.cpp
+)
+
+add_executable(test_lsd_sort ${SOURCES})
+
+target_link_libraries(test_lsd_sort 
+	gtest
+	${SORT_LIB}
+)
+
+add_test(test_lsd_sort test_lsd_sort)

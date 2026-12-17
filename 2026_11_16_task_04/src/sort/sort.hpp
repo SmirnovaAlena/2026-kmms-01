@@ -13,5 +13,11 @@ void selection_sort(int* arr, const int size);
 void insertion_sort_classic(int* arr, const int size);
 void insertion_sort_binary(int* arr, const int size);
 void shell_sort(int* arr, const int size);
+void quick_sort(int* arr, const int size);
+void merge_sort(int* arr, const int size);
+void heap_sort(int* arr, const int size);
+void introsort(int* arr, const int size);
+void msd_sort(int* arr, const int size);
+void lsd_sort(int* arr, const int size);
 
 }
