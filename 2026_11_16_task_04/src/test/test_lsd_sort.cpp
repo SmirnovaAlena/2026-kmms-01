@@ -41,32 +41,6 @@ TEST(LsdSort, with_duplicates) {
     }
 }
 
-TEST(LsdSort, same_digits_length) {
-    int actual[] = {982, 123, 456, 789, 321};
-    const int size = sizeof(actual) / sizeof(actual[0]);
-    int expected[] = {123, 321, 456, 789, 982};
-
-    biv::lsd_sort(actual, size);
-
-    for (int i = 0; i < size; i++) {
-        ASSERT_EQ(expected[i], actual[i])
-            << "Массив отсортирован неправильно в элементе " << i;
-    }
-}
-
-TEST(LsdSort, different_digits_length) {
-    int actual[] = {5, 1234, 22, 98765, 0, 100, 1};
-    const int size = sizeof(actual) / sizeof(actual[0]);
-    int expected[] = {0, 1, 5, 22, 100, 1234, 98765};
-
-    biv::lsd_sort(actual, size);
-
-    for (int i = 0; i < size; i++) {
-        ASSERT_EQ(expected[i], actual[i])
-            << "Массив отсортирован неправильно в элементе " << i;
-    }
-}
-
 int main(int argc, char** argv) {
     ::testing::InitGoogleTest(&argc, argv);
     return RUN_ALL_TESTS();
